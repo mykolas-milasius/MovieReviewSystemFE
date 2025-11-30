@@ -7,9 +7,13 @@ import { IconPlus, IconEdit, IconTrash, IconEye } from '@tabler/icons-react';
 import { Actor, CreateActorDTO, UpdateActorDTO } from '../types/movie.types';
 import { actorsService } from '../services/actors.service';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { canDelete, canEdit } from '../utils/permissions';
 
 export default function ActorsPage() {
     const navigate = useNavigate();
+    const { user, isAdmin } = useAuth();
+
     const [actors, setActors] = useState<Actor[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -196,16 +200,21 @@ export default function ActorsPage() {
                                 <IconEye size={18} />
                             </ActionIcon>
                         </Tooltip>
-                        <Tooltip label="Redaguoti">
-                            <ActionIcon color="orange" onClick={() => openEditModal(row.original)}>
-                                <IconEdit size={18} />
-                            </ActionIcon>
-                        </Tooltip>
-                        <Tooltip label="Ištrinti">
-                            <ActionIcon color="red" onClick={() => openDeleteModal(row.original)}>
-                                <IconTrash size={18} />
-                            </ActionIcon>
-                        </Tooltip>
+                        {canEdit(user, row.original.userId) && (
+
+                            <Tooltip label="Redaguoti">
+                                <ActionIcon color="orange" onClick={() => openEditModal(row.original)}>
+                                    <IconEdit size={18} />
+                                </ActionIcon>
+                            </Tooltip>
+                        )}
+                        {canDelete(user, row.original.userId) && (
+                            <Tooltip label="Ištrinti">
+                                <ActionIcon color="red" onClick={() => openDeleteModal(row.original)}>
+                                    <IconTrash size={18} />
+                                </ActionIcon>
+                            </Tooltip>
+                        )}
                     </Group>
                 )}
                 state={{
