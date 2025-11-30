@@ -1,7 +1,8 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { User, AuthContextType, LoginRequest, RegisterRequest } from '../types/auth.types';
+import { User, AuthContextType, LoginRequest, RegisterRequest, USER_ROLES } from '../types/auth.types';
 import { authService } from '../services/auth.service';
 import { notifications } from '@mantine/notifications';
+import { jwtDecode } from 'jwt-decode';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -17,18 +18,41 @@ interface AuthProviderProps {
   children: ReactNode;
 }
 
+interface JwtPayload {
+  sub: string;
+  'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name': string;
+  'http://schemas.microsoft.com/ws/2008/06/identity/claims/role': string | string[];
+  exp: number;
+}
+
 export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  const decodeToken = (token: string): User | null => {
+    try {
+      const decoded = jwtDecode<JwtPayload>(token);
+      const roles = decoded['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
+      
+      return {
+        id: decoded.sub,
+        userName: decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'],
+        email: '',
+        roles: Array.isArray(roles) ? roles : [roles],
+      };
+    } catch (error) {
+      console.error('Error decoding token:', error);
+      return null;
+    }
+  };
+
   useEffect(() => {
-    // Patikrinam ar yra token localStorage
     const savedToken = localStorage.getItem('accessToken');
     if (savedToken) {
       setToken(savedToken);
-      // TODO: Fetch user info
-      // fetchUserInfo(savedToken);
+      const userData = decodeToken(savedToken);
+      setUser(userData);
     }
     setIsLoading(false);
   }, []);
@@ -40,9 +64,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       localStorage.setItem('accessToken', response.accessToken);
       localStorage.setItem('refreshToken', response.refreshToken);
       
-      // TODO: Fetch user info after login
-      // const userInfo = await authService.getUserInfo();
-      // setUser(userInfo);
+      const userData = decodeToken(response.accessToken);
+      setUser(userData);
 
       notifications.show({
         title: 'Sėkmingai prisijungta',
@@ -89,6 +112,14 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     });
   };
 
+  const hasRole = (role: string): boolean => {
+    return user?.roles.includes(role) || false;
+  };
+
+  const isAdmin = (): boolean => {
+    return hasRole(USER_ROLES.ADMIN);
+  };
+
   const value: AuthContextType = {
     user,
     token,
@@ -97,6 +128,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     logout,
     isAuthenticated: !!token,
     isLoading,
+    hasRole,
+    isAdmin,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

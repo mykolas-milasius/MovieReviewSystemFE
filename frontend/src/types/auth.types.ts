@@ -5,6 +5,11 @@ export interface User {
   roles: string[];
 }
 
+export const USER_ROLES = {
+  ADMIN: 'Admin',
+  USER: 'User',
+} as const;
+
 export interface LoginRequest {
   userName: string;
   password: string;
@@ -29,4 +34,6 @@ export interface AuthContextType {
   logout: () => void;
   isAuthenticated: boolean;
   isLoading: boolean;
+  hasRole: (role: string) => boolean;
+  isAdmin: () => boolean;
 }

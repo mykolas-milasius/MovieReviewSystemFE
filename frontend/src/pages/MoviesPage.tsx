@@ -9,9 +9,13 @@ import { moviesService } from '../services/movies.service';
 import { actorsService } from '../services/actors.service';
 import { genresService } from '../services/genres.service';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { canDelete, canEdit } from '../utils/permissions';
 
 export default function MoviesPage() {
   const navigate = useNavigate();
+  const { user, isAdmin } = useAuth();
+
   const [movies, setMovies] = useState<Movie[]>([]);
   const [actors, setActors] = useState<Actor[]>([]);
   const [genres, setGenres] = useState<Genre[]>([]);
@@ -240,16 +244,20 @@ export default function MoviesPage() {
                 <IconEye size={18} />
               </ActionIcon>
             </Tooltip>
-            <Tooltip label="Redaguoti">
-              <ActionIcon color="orange" onClick={() => openEditModal(row.original)}>
-                <IconEdit size={18} />
-              </ActionIcon>
-            </Tooltip>
-            <Tooltip label="Ištrinti">
-              <ActionIcon color="red" onClick={() => openDeleteModal(row.original)}>
-                <IconTrash size={18} />
-              </ActionIcon>
-            </Tooltip>
+            {canEdit(user, row.original.userId) && (
+              <Tooltip label="Redaguoti">
+                <ActionIcon color="orange" onClick={() => openEditModal(row.original)}>
+                  <IconEdit size={18} />
+                </ActionIcon>
+              </Tooltip>
+            )}
+            {canDelete(user, row.original.userId) && (
+              <Tooltip label="Ištrinti">
+                <ActionIcon color="red" onClick={() => openDeleteModal(row.original)}>
+                  <IconTrash size={18} />
+                </ActionIcon>
+              </Tooltip>
+            )}
           </Group>
         )}
         state={{

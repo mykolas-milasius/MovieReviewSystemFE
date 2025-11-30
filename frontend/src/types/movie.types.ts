@@ -5,6 +5,7 @@ export interface Movie {
   rating: number;
   actors?: Actor[];
   genres?: Genre[];
+  userId?: string;
 }
 
 export interface Actor {
@@ -13,12 +14,14 @@ export interface Actor {
   lastName: string;
   birthDate: string;
   bio: string;
+  userId?: string;
 }
 
 export interface Genre {
   id: string;
   title: string;
   description: string;
+  userId?: string;
 }
 
 export interface Review {
@@ -29,6 +32,7 @@ export interface Review {
   createdAt: string;
   movieId: number;
   movie?: Movie;
+  userId?: string;
 }
 
 // DTOs for API requests
