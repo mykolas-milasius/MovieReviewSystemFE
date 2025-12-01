@@ -13,7 +13,7 @@ import { canDelete, canEdit } from '../utils/permissions';
 
 export default function ReviewsPage() {
     const navigate = useNavigate();
-    const { user, isAdmin } = useAuth();
+    const { user } = useAuth();
 
     const [reviews, setReviews] = useState<Review[]>([]);
     const [movies, setMovies] = useState<Movie[]>([]);

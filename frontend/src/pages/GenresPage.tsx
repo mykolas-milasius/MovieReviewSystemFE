@@ -13,7 +13,7 @@ import { canDelete, canEdit } from '../utils/permissions';
 
 export default function GenresPage() {
     const navigate = useNavigate();
-    const { user, isAdmin } = useAuth();
+    const { user } = useAuth();
 
     const [genres, setGenres] = useState<Genre[]>([]);
     const [loading, setLoading] = useState(false);

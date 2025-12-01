@@ -14,7 +14,7 @@ import { canDelete, canEdit } from '../utils/permissions';
 
 export default function MoviesPage() {
   const navigate = useNavigate();
-  const { user, isAdmin } = useAuth();
+  const { user } = useAuth();
 
   const [movies, setMovies] = useState<Movie[]>([]);
   const [actors, setActors] = useState<Actor[]>([]);

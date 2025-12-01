@@ -23,7 +23,7 @@ interface MovieOnlyDTO {
 }
 
 export default function GenreMoviesDetailPanel({ row }: GenreMoviesDetailPanelProps) {
-    const { user, isAdmin } = useAuth();
+    const { user } = useAuth();
 
 
     const [movies, setMovies] = useState<Movie[]>([]);

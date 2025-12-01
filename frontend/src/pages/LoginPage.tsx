@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { TextInput, PasswordInput, Button, Paper, Title, Container, Group, Text } from '@mantine/core';
+import { TextInput, PasswordInput, Button, Paper, Title, Container, Text } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { useAuth } from '../contexts/AuthContext';
 import { LoginRequest } from '../types/auth.types';

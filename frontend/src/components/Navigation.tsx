@@ -15,7 +15,7 @@ interface NavLinkItem {
 }
 
 export default function Navigation({ mobile, onClose }: NavigationProps) {
-  const { isAuthenticated, logout, user } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
 
   const links: NavLinkItem[] = [
     { to: '/movies', label: 'Filmai', icon: IconMovie },

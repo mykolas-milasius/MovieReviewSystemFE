@@ -68,10 +68,10 @@ export default function MovieDetailsPage() {
 
         <Divider my="md" />
 
-        <Title order={3} mb="sm">
+        {/* <Title order={3} mb="sm">
           Aprašymas
         </Title>
-        <Text mb="lg">{movie.description}</Text>
+        <Text mb="lg">{movie.}</Text> */}
 
         <Divider my="md" />
 
@@ -79,10 +79,10 @@ export default function MovieDetailsPage() {
           Žanrai
         </Title>
         <Group spacing="xs" mb="lg">
-          {movie.genres.length > 0 ? (
+          {movie.genres && movie.genres.length > 0 ? (
             movie.genres.map((genre) => (
               <Badge key={genre.id} size="lg" variant="filled">
-                {genre.name}
+                {genre.title}
               </Badge>
             ))
           ) : (
@@ -96,10 +96,10 @@ export default function MovieDetailsPage() {
           Aktoriai
         </Title>
         <Group spacing="xs">
-          {movie.actors.length > 0 ? (
+          {movie.actors && movie.actors.length > 0 ? (
             movie.actors.map((actor) => (
               <Badge key={actor.id} size="lg" variant="outline">
-                {actor.name}
+                {actor.firstName + " " + actor.lastName}
               </Badge>
             ))
           ) : (
